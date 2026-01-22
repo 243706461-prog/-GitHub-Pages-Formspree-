@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D建模师年度表现评分表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-box h2 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-box li::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: #fff;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>3D建模师年度表现评分表</h1>
+            <p class="subtitle">客观、公正地评价建模师的工作表现</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h2>评分说明</h2>
+                <ul>
+                    <li>基于多个项目的合作体验进行评价</li>
+                    <li>评分范围：0-100分</li>
+                    <li>包含沟通、品质、效率三个维度</li>
+                    <li>提交后将自动发送至管理员邮箱</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="modeler-name">建模师姓名</label>
+                <input type="text" id="modeler-name" placeholder="请输入要评价的建模师姓名">
+            </div>
+
+            <div class="form-group">
+                <label for="review-year">评审年度</label>
+                <input type="text" id="review-year" value="2024" placeholder="请输入评审年度">
+            </div>
+
+            <button class="btn" onclick="startEvaluation()">开始评分</button>
+        </div>
+
+        <div class="footer">
+            Powered by GitHub Pages + Formspree
+        </div>
+    </div>
+
+    <script>
+        function startEvaluation() {
+            const modelerName = document.getElementById('modeler-name').value.trim();
+            const reviewYear = document.getElementById('review-year').value.trim();
+
+            if (!modelerName) {
+                alert('请输入建模师姓名');
+                return;
+            }
+
+            if (!reviewYear) {
+                alert('请输入评审年度');
+                return;
+            }
+
+            // 跳转到评分表单页面，并传递参数
+            window.location.href = `formspree-evaluate.html?modeler=${encodeURIComponent(modelerName)}&year=${encodeURIComponent(reviewYear)}`;
+        }
+
+        // 支持按 Enter 键提交
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                startEvaluation();
+            }
+        });
+    </script>
+</body>
+</html>

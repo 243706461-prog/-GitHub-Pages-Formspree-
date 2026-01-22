@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D建模师评分表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .header .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .score-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .score-item-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .score-item-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .score-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .score-option {
+            position: relative;
+        }
+
+        .score-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .score-option label {
+            display: block;
+            padding: 10px 8px;
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .score-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-color: #667eea;
+            transform: scale(1.02);
+        }
+
+        .section-total {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: right;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .total-score {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-group label.required::after {
+            content: ' *';
+            color: #f5576c;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-reset {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-reset:hover {
+            background: #e9ecef;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .success-desc {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .error-message {
+            display: none;
+            background: #fff3f3;
+            border: 1px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            color: #c62828;
+            font-size: 0.9rem;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .score-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .total-score {
+                font-size: 1.3rem;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>3D建模师年度表现评分表</h1>
+            <p class="subtitle">请根据您与该建模师在本年度多个项目中的合作体验，进行客观、公正的评价</p>
+        </div>
+
+        <div class="content" id="form-content">
+            <!-- Formspree 表单 -->
+            <form id="evaluation-form" action="https://formspree.io/f/mrepzebv" method="POST">
+                <!-- 建模师信息 -->
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-label">建模师姓名：</span>
+                        <span class="info-value" id="info-modeler">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">评审年度：</span>
+                        <span class="info-value" id="info-year">-</span>
+                    </div>
+                </div>
+
+                <div class="error-message" id="error-message"></div>
+
+                <!-- 一、互相沟通（30分） -->
+                <div class="section">
+                    <div class="section-title">一、互相沟通（30分）</div>
+                    <div class="section-subtitle">核心：信息传达是否清晰、及时、有效，协作是否顺畅。</div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">A1. 需求理解与确认 (10分)</div>
+                        <div class="score-item-desc">能迅速、准确理解设计意图，主动确认模糊点，极少因理解偏差导致返工。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="a1" id="a1-10" value="10" required>
+                                <label for="a1-10">优(10-9)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a1" id="a1-8" value="8">
+                                <label for="a1-8">良(8-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a1" id="a1-6" value="6">
+                                <label for="a1-6">中(6-5)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a1" id="a1-4" value="4">
+                                <label for="a1-4">差(4-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">A2. 过程沟通与协作 (10分)</div>
+                        <div class="score-item-desc">在2D/3D各阶段主动、及时发起讨论，能清晰表达专业意见，积极寻求共识。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="a2" id="a2-10" value="10" required>
+                                <label for="a2-10">优(10-9)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a2" id="a2-8" value="8">
+                                <label for="a2-8">良(8-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a2" id="a2-6" value="6">
+                                <label for="a2-6">中(6-5)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a2" id="a2-4" value="4">
+                                <label for="a2-4">差(4-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">A3. 反馈响应与处理 (10分)</div>
+                        <div class="score-item-desc">对修改意见响应迅速，理解到位，执行准确，并能提出有价值的专业建议。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="a3" id="a3-10" value="10" required>
+                                <label for="a3-10">优(10-9)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a3" id="a3-8" value="8">
+                                <label for="a3-8">良(8-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a3" id="a3-6" value="6">
+                                <label for="a3-6">中(6-5)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="a3" id="a3-4" value="4">
+                                <label for="a3-4">差(4-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-total">本部分小计：<span id="communication-total">0</span> / 30分</div>
+                </div>
+
+                <!-- 二、成果品质（40分） -->
+                <div class="section">
+                    <div class="section-title">二、成果品质（40分）</div>
+                    <div class="section-subtitle">核心：交付的2D/3D数据是否准确、可靠、符合设计预期。</div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">B1. 2D参数图质量 (15分)</div>
+                        <div class="score-item-desc">关键参数设定准确，标注清晰，为3D建模提供了可靠依据，讨论效率高。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="b1" id="b1-15" value="15" required>
+                                <label for="b1-15">优(15-13)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b1" id="b1-12" value="12">
+                                <label for="b1-12">良(12-10)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b1" id="b1-9" value="9">
+                                <label for="b1-9">中(9-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b1" id="b1-6" value="6">
+                                <label for="b1-6">差(6-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">B2. 3D模型质量 (15分)</div>
+                        <div class="score-item-desc">模型准确还原设计，曲面光顺，结构合理，细节处理到位，成熟度高。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="b2" id="b2-15" value="15" required>
+                                <label for="b2-15">优(15-13)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b2" id="b2-12" value="12">
+                                <label for="b2-12">良(12-10)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b2" id="b2-9" value="9">
+                                <label for="b2-9">中(9-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b2" id="b2-6" value="6">
+                                <label for="b2-6">差(6-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">B3. 最终输出与修改 (10分)</div>
+                        <div class="score-item-desc">送出数据准确无误；处理模具厂返图时专业、严谨，能确保最终模型品质。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="b3" id="b3-10" value="10" required>
+                                <label for="b3-10">优(10-9)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b3" id="b3-8" value="8">
+                                <label for="b3-8">良(8-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b3" id="b3-6" value="6">
+                                <label for="b3-6">中(6-5)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="b3" id="b3-4" value="4">
+                                <label for="b3-4">差(4-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-total">本部分小计：<span id="quality-total">0</span> / 40分</div>
+                </div>
+
+                <!-- 三、完成效率（30分） -->
+                <div class="section">
+                    <div class="section-title">三、完成效率（30分）</div>
+                    <div class="section-subtitle">核心：任务是否按时交付，过程是否高效。</div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">C1. 节点准时率 (15分)</div>
+                        <div class="score-item-desc">各关键节点（如2D确认、3D评审、数据送出）均能按时或提前交付。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="c1" id="c1-15" value="15" required>
+                                <label for="c1-15">优(15-13)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c1" id="c1-12" value="12">
+                                <label for="c1-12">良(12-10)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c1" id="c1-9" value="9">
+                                <label for="c1-9">中(9-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c1" id="c1-6" value="6">
+                                <label for="c1-6">差(6-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">C2. 方案一次通过率 (10分)</div>
+                        <div class="score-item-desc">提交讨论的方案成熟度高，大幅减少了不必要的反复修改次数。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="c2" id="c2-10" value="10" required>
+                                <label for="c2-10">优(10-9)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c2" id="c2-8" value="8">
+                                <label for="c2-8">良(8-7)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c2" id="c2-6" value="6">
+                                <label for="c2-6">中(6-5)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c2" id="c2-4" value="4">
+                                <label for="c2-4">差(4-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-item">
+                        <div class="score-item-title">C3. 应变与提速能力 (5分)</div>
+                        <div class="score-item-desc">在面对紧急任务或方案调整时，能灵活应对，有效保障项目进度。</div>
+                        <div class="score-options">
+                            <div class="score-option">
+                                <input type="radio" name="c3" id="c3-5" value="5" required>
+                                <label for="c3-5">优(5)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c3" id="c3-4" value="4">
+                                <label for="c3-4">良(4)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c3" id="c3-3" value="3">
+                                <label for="c3-3">中(3)</label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" name="c3" id="c3-2" value="2">
+                                <label for="c3-2">差(2-0)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-total">本部分小计：<span id="efficiency-total">0</span> / 30分</div>
+                </div>
+
+                <!-- 总分 -->
+                <div class="total-score">
+                    总分合计：<span id="final-score">0</span> / 100分
+                </div>
+
+                <!-- 年度总评 -->
+                <div class="section">
+                    <div class="section-title">四、年度总评</div>
+
+                    <div class="form-group">
+                        <label class="required" for="modeler-name">建模师姓名：</label>
+                        <input type="text" id="modeler-name" name="modeler_name" placeholder="请输入建模师姓名" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" for="review-year">评审年度：</label>
+                        <input type="text" id="review-year" name="review_year" value="2024" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" for="designer-name">评审设计师：</label>
+                        <input type="text" id="designer-name" name="designer_name" placeholder="请输入您的姓名" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" for="review-date">评审日期：</label>
+                        <input type="date" id="review-date" name="review_date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" for="performance-level">综合等级：</label>
+                        <select id="performance-level" name="performance_level" required>
+                            <option value="">请选择等级</option>
+                            <option value="优秀">优秀 (90-100分)</option>
+                            <option value="良好">良好 (75-89分)</option>
+                            <option value="合格">合格 (60-74分)</option>
+                            <option value="待改进">待改进 (60分以下)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required" for="designer-signature">评审设计师签字：</label>
+                        <input type="text" id="designer-signature" name="designer_signature" placeholder="请输入您的姓名" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="strengths">突出优点或具体表扬：</label>
+                        <textarea id="strengths" name="strengths" placeholder="请简要描述该建模师的突出优点或值得表扬的具体事例"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="improvements">关键改进建议：</label>
+                        <textarea id="improvements" name="improvements" placeholder="请简要描述该建模师需要改进的关键方面"></textarea>
+                    </div>
+
+                    <!-- 隐藏字段：总分 -->
+                    <input type="hidden" id="total-score-hidden" name="total_score" value="0">
+                    <input type="hidden" id="communication-score-hidden" name="communication_score" value="0">
+                    <input type="hidden" id="quality-score-hidden" name="quality_score" value="0">
+                    <input type="hidden" id="efficiency-score-hidden" name="efficiency_score" value="0">
+                </div>
+
+                <!-- 按钮 -->
+                <div class="buttons">
+                    <button type="button" class="btn btn-reset" id="reset-btn">重置</button>
+                    <button type="submit" class="btn btn-submit" id="submit-btn">提交评分</button>
+                </div>
+            </form>
+
+            <!-- 加载中 -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>正在提交评分...</p>
+            </div>
+
+            <!-- 提交成功 -->
+            <div class="success-message" id="success-message">
+                <div class="success-icon">✓</div>
+                <div class="success-title">提交成功！</div>
+                <div class="success-desc">您的评分已成功提交，感谢您的评价！</div>
+                <button class="btn btn-submit" onclick="location.reload()">重新填写</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM元素
+        const form = document.getElementById('evaluation-form');
+        const formContent = document.getElementById('form-content');
+        const loading = document.getElementById('loading');
+        const successMessage = document.getElementById('success-message');
+        const errorMessage = document.getElementById('error-message');
+
+        // 从URL参数获取建模师信息（可选）
+        const urlParams = new URLSearchParams(window.location.search);
+        const modelerName = urlParams.get('modeler');
+        const reviewYear = urlParams.get('year');
+
+        if (modelerName) {
+            document.getElementById('modeler-name').value = modelerName;
+            document.getElementById('info-modeler').textContent = modelerName;
+        }
+
+        if (reviewYear) {
+            document.getElementById('review-year').value = reviewYear;
+            document.getElementById('info-year').textContent = reviewYear;
+        } else {
+            document.getElementById('info-year').textContent = new Date().getFullYear();
+        }
+
+        // 设置默认日期
+        document.getElementById('review-date').value = new Date().toISOString().split('T')[0];
+
+        // 显示错误信息
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 计算分数
+        function calculateScores() {
+            let communicationTotal = 0;
+            let qualityTotal = 0;
+            let efficiencyTotal = 0;
+
+            // 计算沟通部分
+            const a1 = document.querySelector('input[name="a1"]:checked');
+            const a2 = document.querySelector('input[name="a2"]:checked');
+            const a3 = document.querySelector('input[name="a3"]:checked');
+
+            if (a1) communicationTotal += parseInt(a1.value);
+            if (a2) communicationTotal += parseInt(a2.value);
+            if (a3) communicationTotal += parseInt(a3.value);
+
+            // 计算品质部分
+            const b1 = document.querySelector('input[name="b1"]:checked');
+            const b2 = document.querySelector('input[name="b2"]:checked');
+            const b3 = document.querySelector('input[name="b3"]:checked');
+
+            if (b1) qualityTotal += parseInt(b1.value);
+            if (b2) qualityTotal += parseInt(b2.value);
+            if (b3) qualityTotal += parseInt(b3.value);
+
+            // 计算效率部分
+            const c1 = document.querySelector('input[name="c1"]:checked');
+            const c2 = document.querySelector('input[name="c2"]:checked');
+            const c3 = document.querySelector('input[name="c3"]:checked');
+
+            if (c1) efficiencyTotal += parseInt(c1.value);
+            if (c2) efficiencyTotal += parseInt(c2.value);
+            if (c3) efficiencyTotal += parseInt(c3.value);
+
+            // 更新显示
+            document.getElementById('communication-total').textContent = communicationTotal;
+            document.getElementById('quality-total').textContent = qualityTotal;
+            document.getElementById('efficiency-total').textContent = efficiencyTotal;
+
+            const totalScore = communicationTotal + qualityTotal + efficiencyTotal;
+            document.getElementById('final-score').textContent = totalScore;
+
+            // 更新隐藏字段
+            document.getElementById('total-score-hidden').value = totalScore;
+            document.getElementById('communication-score-hidden').value = communicationTotal;
+            document.getElementById('quality-score-hidden').value = qualityTotal;
+            document.getElementById('efficiency-score-hidden').value = efficiencyTotal;
+
+            // 自动设置综合等级
+            const performanceLevel = document.getElementById('performance-level');
+            if (totalScore >= 90) {
+                performanceLevel.value = '优秀';
+            } else if (totalScore >= 75) {
+                performanceLevel.value = '良好';
+            } else if (totalScore >= 60) {
+                performanceLevel.value = '合格';
+            } else if (totalScore > 0) {
+                performanceLevel.value = '待改进';
+            } else {
+                performanceLevel.value = '';
+            }
+        }
+
+        // 表单提交处理
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // 验证所有评分项是否已填写
+            const scoreFields = ['a1', 'a2', 'a3', 'b1', 'b2', 'b3', 'c1', 'c2', 'c3'];
+            const missingScores = [];
+            scoreFields.forEach(field => {
+                const checked = document.querySelector(`input[name="${field}"]:checked`);
+                if (!checked) missingScores.push(field.toUpperCase());
+            });
+
+            if (missingScores.length > 0) {
+                showError(`请完成所有评分项：${missingScores.join('、')}`);
+                return;
+            }
+
+            // 显示加载状态
+            form.style.display = 'none';
+            loading.classList.add('active');
+            errorMessage.classList.remove('active');
+
+            // 获取 Formspree 表单 ID
+            const formspreeUrl = form.action;
+            const formspreeId = formspreeUrl.split('/').pop();
+
+            // 收集表单数据
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            try {
+                const response = await fetch(formspreeUrl, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.ok) {
+                    loading.classList.remove('active');
+                    successMessage.classList.add('active');
+                } else {
+                    loading.classList.remove('active');
+                    form.style.display = 'block';
+                    showError(result.error || '提交失败，请稍后重试');
+                }
+            } catch (error) {
+                loading.classList.remove('active');
+                form.style.display = 'block';
+                showError('提交失败，请检查网络连接后重试');
+            }
+        });
+
+        // 重置表单
+        function resetForm() {
+            if (confirm('确定要重置所有评分吗？')) {
+                document.querySelectorAll('input[type="radio"]').forEach(input => {
+                    input.checked = false;
+                });
+                document.getElementById('modeler-name').value = modelerName || '';
+                document.getElementById('review-year').value = reviewYear || new Date().getFullYear();
+                document.getElementById('designer-name').value = '';
+                document.getElementById('review-date').value = new Date().toISOString().split('T')[0];
+                document.getElementById('performance-level').value = '';
+                document.getElementById('designer-signature').value = '';
+                document.getElementById('strengths').value = '';
+                document.getElementById('improvements').value = '';
+                calculateScores();
+                errorMessage.classList.remove('active');
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 绑定评分选项事件
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.addEventListener('change', calculateScores);
+            });
+
+            // 绑定重置按钮事件
+            document.getElementById('reset-btn').addEventListener('click', resetForm);
+        });
+    </script>
+</body>
+</html>
